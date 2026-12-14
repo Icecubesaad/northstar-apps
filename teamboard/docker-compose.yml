@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_DB: teamboard, POSTGRES_USER: teamboard, POSTGRES_PASSWORD: teamboard}
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U teamboard"], interval: 3s, timeout: 3s, retries: 20}
+  web:
+    build: .
+    environment: {RAILS_ENV: production, DB_HOST: db, DB_USER: teamboard, DB_PASSWORD: teamboard, DB_NAME: teamboard, SECRET_KEY_BASE: local-demo-secret-key-base}
+    depends_on: {db: {condition: service_healthy}}
+    ports: ["3000:3000"]

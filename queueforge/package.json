@@ -1,0 +1,1 @@
+{"name":"queueforge","version":"1.0.0","private":true,"description":"Retrying background worker with Redis and local file queue modes","main":"src/worker.js","scripts":{"start":"node src/worker.js","test":"node --test"},"engines":{"node":">=20"},"dependencies":{"redis":"^4.7.0"}}
